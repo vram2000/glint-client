@@ -1177,7 +1177,7 @@ public class CrystalAuraClient implements ClientModInitializer {
 	/** Есть ли препятствие по курсу движения на уровне ног/колен. */
 	private static boolean isBlocked(ClientPlayerEntity p, double dx, double dz) {
 		Box probe = p.getBoundingBox().offset(dx * 0.4, 0, dz * 0.4);
-		return !p.getWorld().isSpaceEmpty(p, probe);
+		return !p.getEntityWorld().isSpaceEmpty(p, probe);
 	}
 
 	/** NoSlow: при еде, зарядке лука и т.п. движение не замедляется. */
