@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<title>Glint Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" width="320" height="200"></canvas>
+  <canvas id="snow" width="960" height="600"></canvas>
+  <div class="shade"></div>
+
+  <div class="titlebar">
+    <button id="btn-min" title="Свернуть">&#8211;</button>
+    <button id="btn-close" class="close" title="Закрыть">&#10005;</button>
+  </div>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" width="40" height="40">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa8ff"/><stop offset="1" stop-color="#b06bff"/></linearGradient></defs>
+        <path d="M24 3 L29 19 L45 24 L29 29 L24 45 L19 29 L3 24 L19 19 Z" fill="url(#lg)"/>
+        <circle cx="24" cy="24" r="4" fill="#fff" opacity=".9"/>
+      </svg>
+      <div class="logo-text"><b>Glint</b><span>LAUNCHER</span></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-ind"></div>
+      <button data-page="play" class="on"><i>&#9654;</i><span>Играть</span></button>
+      <button data-page="accounts"><i>&#9679;</i><span>Аккаунты</span></button>
+      <button data-page="proxy"><i>&#9678;</i><span>Прокси</span></button>
+      <button data-page="settings"><i>&#9881;</i><span>Настройки</span></button>
+    </nav>
+    <div class="side-foot">С Новым годом!<br><small>v1.0</small></div>
+  </aside>
+
+  <main class="content">
+    <!-- ИГРАТЬ -->
+    <section class="page active" id="page-play">
+      <div class="hero">
+        <h1>Готов к <em>приключениям</em>?</h1>
+        <p>Выбери версию и жми «Войти в игру». Правый Shift в игре открывает меню мода.</p>
+      </div>
+      <div class="bgpick">
+        <span>Фон</span>
+        <div id="thumbs"></div>
+      </div>
+      <div class="progress" id="prog">
+        <div class="prog-text" id="prog-text">Подготовка…</div>
+        <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+      </div>
+      <div class="playbar">
+        <button class="chip" id="acc-chip"><div class="av" id="chip-av">P</div><div><small>Аккаунт</small><b id="chip-nick">Player</b></div></button>
+        <div class="select" id="ver-select">
+          <button class="chip" id="ver-btn"><div><small>Версия игры</small><b id="ver-cur">1.21.11</b></div><i>&#9662;</i></button>
+          <div class="ver-list" id="ver-list"></div>
+        </div>
+        <button class="play" id="play-btn"><span>ВОЙТИ В ИГРУ</span></button>
+      </div>
+    </section>
+
+    <!-- АККАУНТЫ -->
+    <section class="page" id="page-accounts">
+      <h2>Аккаунты</h2>
+      <p class="sub">Переключайся между никами в один клик. Это офлайн-аккаунты: ник любой, без входа в Microsoft.</p>
+      <div class="card">
+        <div id="acc-list"></div>
+        <div class="row-add">
+          <input id="acc-input" maxlength="16" placeholder="Новый ник (3-16: буквы, цифры, _)">
+          <button class="btn" id="acc-add">Добавить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРОКСИ -->
+    <section class="page" id="page-proxy">
+      <h2>Прокси</h2>
+      <p class="sub">SOCKS-прокси для сетевых запросов Java (например, проверка аккаунта). На подключение к самому игровому серверу Minecraft он не влияет.</p>
+      <div class="card">
+        <label class="switch"><input type="checkbox" id="px-on"><i></i><span>Использовать прокси</span></label>
+        <div class="grid2">
+          <div><small>Адрес</small><input id="px-host" placeholder="123.45.67.89"></div>
+          <div><small>Порт</small><input id="px-port" placeholder="1080"></div>
+          <div><small>Логин (необязательно)</small><input id="px-user"></div>
+          <div><small>Пароль (необязательно)</small><input id="px-pass" type="password"></div>
+        </div>
+        <div class="row-add"><button class="btn" id="px-test">Проверить соединение</button><span id="px-res" class="res"></span></div>
+      </div>
+    </section>
+
+    <!-- НАСТРОЙКИ -->
+    <section class="page" id="page-settings">
+      <h2>Настройки</h2>
+      <div class="card">
+        <div class="ram"><div class="ram-top"><span>Оперативная память</span><b id="ram-val">4 ГБ</b></div><input type="range" id="ram" min="2" max="16" step="1"></div>
+        <small>Путь к Java (пусто = найти автоматически)</small>
+        <input id="java" placeholder="C:\Program Files\Java\jdk-21\bin\javaw.exe">
+        <label class="switch"><input type="checkbox" id="use-mod"><i></i><span>Подключать мод Crystal Aura (Fabric, на версиях с пометкой «мод»)</span></label>
+        <label class="switch"><input type="checkbox" id="snaps"><i></i><span>Показывать снапшоты в списке версий</span></label>
+        <label class="switch"><input type="checkbox" id="close-launch"><i></i><span>Прятать лаунчер, пока идёт игра, и вернуть после выхода</span></label>
+        <small id="mod-status"></small>
+        <div class="row-add"><button class="btn" id="open-folder">Открыть папку игры</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="nick-modal">
+    <div class="modal-card">
+      <div class="modal-star">&#10022;</div>
+      <h3>Создайте себе ник</h3>
+      <p>Это имя будет в игре. Потом можно добавить другие аккаунты и переключаться между ними.</p>
+      <input id="nick-input" maxlength="16" placeholder="Например: Steve_2027">
+      <button class="btn" id="nick-ok">Создать и продолжить</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="scenes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
