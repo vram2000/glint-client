@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "crystalaura",
+  "version": "1.0.0",
+  "name": "Crystal Aura",
+  "description": "Glint client",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["crystalaura.CrystalAuraClient"]
+  },
+  "mixins": ["crystalaura.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "fabric-api": "*"
+  }
+}
