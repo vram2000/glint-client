@@ -125,12 +125,52 @@ public final class Esp {
 	private static float camYaw, camPitch;
 
 	private static void camera(MinecraftClient mc, ClientPlayerEntity p, double pt) {
-		if (Freecam.active) {
-			camEye[0] = new Vec3d(Freecam.x, Freecam.y, Freecam.z);
-			camYaw = Freecam.yaw;
-			camPitch = Freecam.pitch;
-			return;
-		}
+    if (Freecam.active) {
+        camEye[0] = new Vec3d(Freecam.x, Freecam.y, Freecam.z);
+        camYaw = Freecam.yaw;
+        camPitch = Freecam.pitch;
+        return;
+    }
+
+    Vec3d eye = new Vec3d(
+        p.getX(),
+        p.getY() + p.getStandingEyeHeight(),
+        p.getZ()
+    );
+
+    float yaw = p.getYaw();
+    float pitch = p.getPitch();
+
+    if (Freelook.active) {
+        yaw = Freelook.yaw;
+        pitch = Freelook.pitch;
+    }
+
+    Perspective per = mc.options.getPerspective();
+
+    if (per != Perspective.FIRST_PERSON) {
+        double yr = Math.toRadians(yaw);
+        double pr = Math.toRadians(pitch);
+
+        Vec3d f = new Vec3d(
+            -Math.sin(yr) * Math.cos(pr),
+            -Math.sin(pr),
+            Math.cos(yr) * Math.cos(pr)
+        );
+
+        if (per == Perspective.THIRD_PERSON_BACK) {
+            eye = eye.subtract(f.multiply(4.0));
+        } else {
+            eye = eye.add(f.multiply(4.0));
+            yaw += 180f;
+            pitch = -pitch;
+        }
+    }
+
+    camEye[0] = eye;
+    camYaw = yaw;
+    camPitch = pitch;
+}
 		Vec3d eye = new Vec3d(lerp(p.prevX, p.getX(), pt), lerp(p.prevY, p.getY(), pt) + p.getStandingEyeHeight(), lerp(p.prevZ, p.getZ(), pt));
 		float yaw = p.prevYaw + MathHelper.wrapDegrees(p.getYaw() - p.prevYaw) * (float) pt;
 		float pitch = p.prevPitch + (p.getPitch() - p.prevPitch) * (float) pt;
@@ -183,7 +223,7 @@ public final class Esp {
 		if (c.espEnabled || c.tracersEnabled || c.tagsEnabled) {
 			for (PlayerEntity pl : mc.world.getPlayers()) {
 				if (pl == p || !pl.isAlive() || pl.isSpectator()) continue;
-				double x = lerp(pl.prevX, pl.getX(), pt), y = lerp(pl.prevY, pl.getY(), pt), z = lerp(pl.prevZ, pl.getZ(), pt);
+				double x = pl.getX(), y = pl.getY(), z = pl.getZ();
 				double hw = pl.getWidth() / 2.0, hh = pl.getHeight();
 				double minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
 				boolean ok = true;
@@ -227,7 +267,7 @@ public final class Esp {
 		// --- Item ESP ---
 		if (c.itemEspEnabled) {
 			for (ItemEntity it : items) {
-				double x = lerp(it.prevX, it.getX(), pt), y = lerp(it.prevY, it.getY(), pt) + 0.25, z = lerp(it.prevZ, it.getZ(), pt);
+			double x = it.getX(), y = it.getY() + 0.25, z = it.getZ();
 				double[] s = Proj.project(new Vec3d(x, y, z), eye, camYaw, camPitch, vfov, W, H);
 				if (s == null) continue;
 				String label = it.getStack().getName().getString() + (it.getStack().getCount() > 1 ? " x" + it.getStack().getCount() : "");
@@ -244,7 +284,7 @@ public final class Esp {
 				boolean self = pl == p;
 				if (self && !third) continue;
 				if (!self && !c.chinaOthers) continue;
-				double x = lerp(pl.prevX, pl.getX(), pt), y = lerp(pl.prevY, pl.getY(), pt) + pl.getHeight() + 0.05, z = lerp(pl.prevZ, pl.getZ(), pt);
+				double x = pl.getX(), y = pl.getY() + pl.getHeight() + 0.05, z = pl.getZ();
 				double[] apex = Proj.project(new Vec3d(x, y + 0.5, z), eye, camYaw, camPitch, vfov, W, H);
 				if (apex == null) continue;
 				double[] prevPt = null;
