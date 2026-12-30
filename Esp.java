@@ -98,10 +98,8 @@ public final class Esp {
 				int prev = LAST_HURT.getOrDefault(pl.getId(), 0);
 				if (pl.hurtTime == pl.maxHurtTime && pl.maxHurtTime > 0 && prev != pl.maxHurtTime) {
 					for (int i = 0; i < 10; i++) {
-						mc.world.addParticle(
+						mc.particleManager.addParticle(
     ParticleTypes.CRIT,
-    false,
-    false,
     pl.getX(),
     pl.getY() + pl.getHeight() * 0.6,
     pl.getZ(),
