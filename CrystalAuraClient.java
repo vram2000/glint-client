@@ -1807,7 +1807,7 @@ public class CrystalAuraClient implements ClientModInitializer {
 			o.getViewDistance().setValue(Math.min(oView, Math.max(2, c.pfView)));
 			o.getSimulationDistance().setValue(Math.min(oSim, Math.max(5, c.pfSim)));
 			if (c.pfNoShadows) o.getEntityShadows().setValue(false);
-			o.getParticles().setValue(ParticlesMode.MINIMAL);
+			if (o.pfNoShadows) o.getParticles().setValue(ParticlesMode.MINIMAL);
 			pfDone = true;
 		} else if (!c.pfApply && pfDone) {
 			o.getViewDistance().setValue(oView);
