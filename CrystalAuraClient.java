@@ -1,5 +1,6 @@
 package crystalaura;
 
+import net.minecraft.particle.ParticlesMode;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -1221,7 +1222,7 @@ public class CrystalAuraClient implements ClientModInitializer {
 	/** Есть ли препятствие по курсу движения на уровне ног/колен. */
 	private static boolean isBlocked(ClientPlayerEntity p, double dx, double dz) {
 		Box probe = p.getBoundingBox().offset(dx * 0.4, 0, dz * 0.4);
-		return !p.getWorld().isSpaceEmpty(p, probe);
+		return !p.getEntityWorld().isSpaceEmpty(p, probe);
 	}
 
 	/** NoSlow: при еде, зарядке лука и т.п. движение не замедляется. */
@@ -1792,7 +1793,7 @@ public class CrystalAuraClient implements ClientModInitializer {
 	private boolean pfDone = false;
 	private int oView, oSim;
 	private boolean oShadows;
-	private net.minecraft.client.option.ParticlesMode oPart;
+	private ParticlesMode oPart;
 
 	private void perfApply(MinecraftClient mc) {
 		Config c = Config.get();
@@ -1805,7 +1806,7 @@ public class CrystalAuraClient implements ClientModInitializer {
 			o.getViewDistance().setValue(Math.min(oView, Math.max(2, c.pfView)));
 			o.getSimulationDistance().setValue(Math.min(oSim, Math.max(5, c.pfSim)));
 			if (c.pfNoShadows) o.getEntityShadows().setValue(false);
-			if (c.pfMinParticles) o.getParticles().setValue(net.minecraft.client.option.ParticlesMode.MINIMAL);
+			o.getParticles().setValue(ParticlesMode.MINIMAL);
 			pfDone = true;
 		} else if (!c.pfApply && pfDone) {
 			o.getViewDistance().setValue(oView);
