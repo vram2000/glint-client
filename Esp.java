@@ -171,6 +171,8 @@ public final class Esp {
     camYaw = yaw;
     camPitch = pitch;
 }
+	// ---------- рисование ----------
+private static void drawBox(...)
 		Vec3d eye = new Vec3d(lerp(p.prevX, p.getX(), pt), lerp(p.prevY, p.getY(), pt) + p.getStandingEyeHeight(), lerp(p.prevZ, p.getZ(), pt));
 		float yaw = p.prevYaw + MathHelper.wrapDegrees(p.getYaw() - p.prevYaw) * (float) pt;
 		float pitch = p.prevPitch + (p.getPitch() - p.prevPitch) * (float) pt;
