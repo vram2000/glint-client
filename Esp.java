@@ -171,32 +171,7 @@ public final class Esp {
     camYaw = yaw;
     camPitch = pitch;
 }
-	// ---------- рисование ----------
-private static void drawBox(...)
-		Vec3d eye = new Vec3d(lerp(p.prevX, p.getX(), pt), lerp(p.prevY, p.getY(), pt) + p.getStandingEyeHeight(), lerp(p.prevZ, p.getZ(), pt));
-		float yaw = p.prevYaw + MathHelper.wrapDegrees(p.getYaw() - p.prevYaw) * (float) pt;
-		float pitch = p.prevPitch + (p.getPitch() - p.prevPitch) * (float) pt;
-		if (Freelook.active) {
-			yaw = Freelook.yaw;
-			pitch = Freelook.pitch;
-		}
-		Perspective per = mc.options.getPerspective();
-		if (per != Perspective.FIRST_PERSON) {
-			double yr = Math.toRadians(yaw), pr = Math.toRadians(pitch);
-			Vec3d f = new Vec3d(-Math.sin(yr) * Math.cos(pr), -Math.sin(pr), Math.cos(yr) * Math.cos(pr));
-			if (per == Perspective.THIRD_PERSON_BACK) {
-				eye = eye.subtract(f.multiply(4.0));
-			} else {
-				eye = eye.add(f.multiply(4.0));
-				yaw += 180f;
-				pitch = -pitch;
-			}
-		}
-		camEye[0] = eye;
-		camYaw = yaw;
-		camPitch = pitch;
-	}
-
+	
 	// ---------- рисование ----------
 	private static void drawBox(DrawContext g, int x1, int y1, int x2, int y2, int col) {
 		g.fill(x1, y1, x2, y1 + 1, col);
